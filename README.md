@@ -1,10 +1,10 @@
 # Shorts Reels Effects
 
-35 video effects for talking-head reels and shorts, made to run inside Claude Code. Drop in your video, type an effect name, and Claude edits the clip: text behind your head, glass widgets, LED signs, checklists, punch-ins and more. Also does word-by-word captions and pause trimming.
+50 video effects for talking-head reels and shorts, made to run inside Claude Code. Drop in your video, type an effect name, and Claude edits the clip: text behind your head, glass widgets, LED signs, checklists, punch-ins and more. Also does word-by-word captions and pause trimming.
 
 By **Harley Digital** ([@harley.digital](https://www.instagram.com/harley.digital/)). Full guide: [harley.digital/guides/shorts-reels-effects](https://harley.digital/guides/shorts-reels-effects)
 
-![All 35 effects](assets/preview.jpg)
+![All 50 effects](assets/preview.jpg)
 
 ## Install
 

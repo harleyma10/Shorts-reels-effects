@@ -1,6 +1,6 @@
 ---
 name: shorts-reels-effects
-description: Edit talking-head reels and shorts with 35 video effects (red-collage, split-headline, led-sign, logo-link, glass-widgets, checklist, liquid-glass-graph, messages, reject-stamp, lean-in and more), word-by-word captions and pause trimming. Effects track the speaker's face and can sit behind their head. Use when the user says "use shorts reels effects", asks to edit a talking-head video, add captions or cut pauses, or types an effect name (with or without a slash), for example "red-collage from 2 to 5s".
+description: Edit talking-head reels and shorts with 50 video effects (red-collage, split-headline, led-sign, logo-link, glass-widgets, checklist, liquid-glass-graph, messages, reject-stamp, lean-in and more), word-by-word captions and pause trimming. Effects track the speaker's face and can sit behind their head. Use when the user says "use shorts reels effects", asks to edit a talking-head video, add captions or cut pauses, or types an effect name (with or without a slash), for example "red-collage from 2 to 5s".
 ---
 
 # Shorts Reels Effects
@@ -54,10 +54,10 @@ A single effect needs no plan: `PY scripts/fx.py red-collage <video> <out.mp4> -
 
 1. Cut the pauses, get the words, fix names.
 2. Captions on, style `clean`, with `keywords` set to product names and numbers.
-3. One effect every 3 to 6 seconds, 1.5 to 4 seconds each, landing on the spoken word. Hook: `logo-link` when two brands are named, otherwise `red-collage` or `led-sign`. Lists: `checklist` or `todo`. Numbers: `liquid-glass-graph`. Comparisons: `swipe` or `tier-list`. Punchlines: `reject-stamp`, `lean-in`. Call to action: `comment-box`.
+3. One effect every 3 to 6 seconds, 1.5 to 4 seconds each, landing on the spoken word. Hook: `logo-link` when two brands are named, otherwise `red-collage` or `led-sign`. Lists: `checklist` or `todo`. Numbers: `liquid-glass-graph`. Comparisons: `swipe` or `tier-list`. Punchlines: `reject-stamp`, `lean-in`, `impact-zoom`. Intros: `lower-third`. Polish: `film-look`, `focus-pull`, `handheld`, `light-leak` between points. Call to action: `comment-box`.
 4. Never stack two big effects at once.
 
-## The 35 effects
+## The 50 effects
 
 | Effect | What it does | Options (all optional) |
 |---|---|---|
@@ -97,4 +97,34 @@ A single effect needs no plan: `PY scripts/fx.py red-collage <video> <out.mp4> -
 | `halftone-paper` | A cream paper page: you cut out bottom-right with a halftone shadow, your spoken words building at the top with red serif keywords | `keywords` (with `\|`), `text` (your own headline instead of your words), `scale`, `x` |
 | `dot-reveal` | Your shot builds out of glowing dots, then snaps to the full picture | `color`, `cell` |
 
-Extra effects in `scripts/fx.py` that need the user's own material (reel thumbnails with `--images <folder>`, b-roll or a screenshot): `noise`, `orbit`, `carousel-spin`, `phone-fan`, `fan-build`, `place-in-grid`, `profile-wall`, `headline-wall`, `broll-split`, `card-drop`. Use them only when the user gives that material. `scripts/fx.py --list` shows every effect in the engine; the ones not listed above are not supported.
+| `spotlight` | Kills the lights, keeps you lit | `text` (glowing word behind you), `color`, `push` |
+| `moody` | A moody cinematic colour grade with a soft vignette | `grade` (`moody`, `bw`, `warm`, `cool`, `pop`), `vignette` |
+
+### Pro finishing effects
+
+Quiet effects a professional editor reaches for. Use them under or between the big ones.
+
+| Effect | What it does | Options (all optional) |
+|---|---|---|
+| `film-look` | Cinema bars slide in, a film grade, soft halation and grain. Bars always sit on top of other effects | `bars` (default 0.1 of the height), `grain` |
+| `focus-pull` | The room racks out of focus while you stay sharp, like a fast cinema lens | `speed` (seconds, default 0.6) |
+| `lower-third` | A clean broadcast name strap wipes in beside you | `text` (name, default your profile name), `sub` (second line, default your handle), `color` (accent line), `y` |
+| `impact-zoom` | A hard punch-in with a radial zoom blur and a quick flash on the hit word | `zoom` (default 1.3) |
+| `light-leak` | A warm film light leak washes across the frame, good between two points | `color`, `strength` (default 0.75) |
+| `handheld` | Subtle handheld camera drift, like a shoulder rig. Makes a locked-off shot feel alive | `amount` (default 1) |
+
+### Effects that need your own material
+
+Use these only when the user gives the material: reel covers or screenshots with `--images <folder>`, b-roll, or one screenshot.
+
+| Effect | What it does | Options (all optional) |
+|---|---|---|
+| `noise` | Your reels pile up behind your head, one every quarter second | `images` (folder of screenshots or clips), `size` |
+| `orbit` | Your reels circle your head: in front at the bottom, behind at the top | `images`, `count`, `speed`, `size` |
+| `carousel-spin` | Your reels spin around you in a 3D carousel, then slow to a stop | `images`, `count`, `size`, `turns` |
+| `phone-fan` | Your reels fan out like a hand of phones under a headline | `images`, `text` (lines with `\|`) |
+| `place-in-grid` | You shrink into the centre tile of your 3x3 profile grid, then 8 reels pop in around you with view counts | `images` (folder of your reels or covers), `views` (9 counts with `\|`, the 9th is yours) |
+| `broll-split` | B-roll on top with a price-tag sticker, you below | `images`, `text` (tag) |
+| `card-drop` | You slide down and a floating card with a screenshot pops in above you | `image` (path to a screenshot), `fit` (`cover` to fill the card), `text` (shown if there's no image) |
+
+`scripts/fx.py --list` shows every effect in the engine. The ones not listed above did not pass review and are not supported.

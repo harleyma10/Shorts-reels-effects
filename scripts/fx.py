@@ -342,7 +342,7 @@ def fx_spotlight(c, e):
     xx, yy = grid(c)
     d = ((xx - c.fx) / (c.W * 0.5)) ** 2 + ((yy - (c.fy + c.H * 0.2)) / (c.H * 0.46)) ** 2
     pool = np.clip(1 - d, 0, 1) ** 1.6
-    bright = 1 - k * (1 - (0.2 + 0.45 * pool))
+    bright = 1 - k * (1 - (0.12 + 0.45 * pool))
     f = bright * (1 - c.m) + c.m * (1 + 0.04 * k)
     if e.o.get('text'):
         word = e.o['text']; col = rgb(e.o.get('color'), PEACH)
@@ -389,8 +389,10 @@ def fx_bill(c, e):
 @effect('moody', 'a moody colour grade: darker, softer, teal shadows')
 def fx_moody(c, e):
     k = ramp(c, e, 0.35, 0)
-    c.img = c.img * (1 - k) + grade(c.img, e.o.get('grade', 'moody')) * k
-    vignette(c, 0.4 * k)
+    g = grade(c.img, e.o.get('grade', 'moody'))
+    if e.o.get('grade', 'moody') == 'moody': g = cine_grade(g, 0.8) * 0.94
+    c.img = c.img * (1 - k) + g * k
+    vignette(c, float(e.o.get('vignette', 0.6)) * k)
 
 
 @effect('swipe', 'a before and after slider that sweeps across you')
@@ -684,7 +686,7 @@ def fx_cover_star(c, e):
     place(c, mast, c.W / 2, c.H * 0.035 + mast_h / 2 - (1 - k) * mast_h, mast_h / mast.height, 0, al * k, behind=True)
     iss = cached(e, 'i', lambda: text_img(e.o.get('issue', 'THE AI ISSUE  ·  2026'), c.W * 0.025, 'mono', (255, 255, 255), shadow=3))
     place(c, iss, c.W / 2, c.H * 0.03, alpha=al * k, behind=True)
-    lines = e.o.get('lines', '35 effects|you can steal|no editor|needed').split('|')
+    lines = e.o.get('lines', '50 effects|you can steal|no editor|needed').split('|')
     y = c.H * 0.5
     for j, ln in enumerate(lines):
         big = j == 0
@@ -861,7 +863,7 @@ def fx_red_collage(c, e):
     w = cached(e, 'w', lambda: fit_text(e.o.get('text', 'EDIT').upper(), c.W * 0.98, 'uib', 700, fill=red, glow=(red, 34)))
     s = 1.12 - 0.12 * ease_out(c.lt / 0.4)
     place(c, w, c.W / 2, max(w.height * 0.42, c.fy - c.fw * 1.05), s, 0, clamp(c.lt / 0.12) * al, behind=True)
-    lines = e.o.get('lines', 'ONE CLIP.|35 EFFECTS.|ZERO APPS.').split('|')
+    lines = e.o.get('lines', 'ONE CLIP.|50 EFFECTS.|ZERO APPS.').split('|')
     size = cached(e, 'sz', lambda: lines_fit(lines, c.W * 0.8, 'uib', int(c.W * 0.14)))
     y = max(c.H * 0.5, c.fy + c.fw * 1.55)
     for j, ln in enumerate(lines):
@@ -959,7 +961,7 @@ def fx_check_pills(c, e):
         gr = thumb_grid(e.cards, 3, 3, int(bw * 0.28), int(bw * 0.025), i0=i * 3)
         im.alpha_composite(gr, ((bw - gr.width) // 2, int(bw * 0.2))); return shadowed(im, 16, 8, 70)
     b1 = cached(e, 'b1', lambda: board(0, e.o.get('handle', PROFILE['handle'])))
-    b2 = cached(e, 'b2', lambda: board(1, e.o.get('board', 'Reels  ·  35 effects')))
+    b2 = cached(e, 'b2', lambda: board(1, e.o.get('board', 'Reels  ·  50 effects')))
     by = max(H * 0.17, c.fy - c.fw * 0.9)
     place(c, b1, W * 0.25, by, 0.6 + 0.4 * pop(c, 0.0), 8, al * clamp(c.lt / 0.1), behind=True)
     place(c, b2, W * 0.76, by - W * 0.02, 0.6 + 0.4 * pop(c, 0.1), -8, al * clamp((c.lt - 0.1) / 0.1), behind=True)
@@ -1125,7 +1127,7 @@ def fx_broll_split(c, e):
 @effect('phone-fan', 'your reels fan out like a hand of phones in front of you, under a two-line headline')
 def fx_phone_fan(c, e):
     W, H = c.W, c.H; al = fade(c, e)
-    lines = e.o.get('text', '35 effects.|zero editing apps.').split('|')
+    lines = e.o.get('text', '50 effects.|zero editing apps.').split('|')
     S = cached(e, 'sz', lambda: lines_fit(lines, W * 0.84, 'uib', int(W * 0.08)))
     y = max(H * 0.06, c.fy - c.fw * 1.3 - S * 1.3 * len(lines))
     for j, ln in enumerate(lines):
@@ -1431,7 +1433,7 @@ def comment_sheet(c, e):
     gets a heart, then your reply drops in with a link chip."""
     W, H = c.W, c.H; u = W / 1080; al = fade(c, e)
     word = e.o.get('text', 'EFFECTS'); handle = e.o.get('handle', PROFILE['handle'].lstrip('@'))
-    reply = e.o.get('reply', 'Sent you the pack'); chip = e.o.get('chip', '35 effects')
+    reply = e.o.get('reply', 'Sent you the pack'); chip = e.o.get('chip', '50 effects')
     sw, sh = 740 * u, 450 * u
     t_post = 0.3 + 0.06 * len(word) + 0.1; t_heart, t_rep = t_post + 0.25, t_post + 0.4
     sheet = rrect(sw, sh, 30 * u, (38, 38, 40, 248)); d = ImageDraw.Draw(sheet)
@@ -2684,7 +2686,7 @@ def main():
     print('Pass 2: adding the effects...', flush=True)
     for i, frame in enumerate(read_frames(src, W, H, fr)):
         t = i / fps
-        act = sorted([f for f in fxs if f.start <= t < f.end], key=lambda f: f.name == 'captions')  # captions always on top
+        act = sorted([f for f in fxs if f.start <= t < f.end], key=lambda f: {'film-look': 1, 'captions': 2}.get(f.name, 0))  # bars over effects, captions always on top
         if stills is not None and i not in stills:
             if i > stills[-1]: break
             continue
@@ -2708,6 +2710,118 @@ def main():
         sp = os.path.splitext(dst)[0] + '.sfx.wav'
         if os.path.exists(sp): os.remove(sp)
         print('Done:', dst)
+
+
+# ---------- pack 5: pro finishing effects (added 10 Dec 2026, Harley Digital) ----------
+def _noise(c, amt, seed):
+    rng = np.random.default_rng(int(seed) & 0xffffffff)
+    n = rng.standard_normal((c.H // 2, c.W // 2)).astype(np.float32)
+    n = cv2.resize(n, (c.W, c.H), interpolation=cv2.INTER_LINEAR)
+    return n[..., None] * amt
+
+
+def cine_grade(img, k=1.0):
+    """Teal shadows, warm skin, lifted blacks, soft roll-off: the 'film' look."""
+    lum = (img @ np.float32([0.299, 0.587, 0.114]))[..., None]
+    o = lum + (img - lum) * 0.85
+    o = o + (1 - lum) ** 2 * np.float32([-0.045, 0.02, 0.05]) + lum ** 2 * np.float32([0.06, 0.02, -0.05])
+    o = (o - 0.5) * 1.12 + 0.5
+    o = 0.035 + o * 0.93
+    o = np.clip(o, 0, 1)
+    return img * (1 - k) + o * k
+
+
+@effect('film-look', 'cinema bars slide in, a film grade, soft halation and grain')
+def fx_film_look(c, e):
+    k = ramp(c, e, 0.35, 0.25)
+    c.img = cine_grade(c.img, k)
+    hi = np.clip((c.img.max(axis=2, keepdims=True) - 0.7) / 0.3, 0, 1) * c.img
+    hal = cv2.GaussianBlur(hi, (0, 0), c.W * 0.02) * np.float32([1.0, 0.45, 0.3])
+    c.img = np.clip(c.img + hal * 0.35 * k, 0, 1)
+    c.img += _noise(c, float(e.o.get('grain', 0.028)) * k, c.t * 1000)
+    bar = int(c.H * float(e.o.get('bars', 0.1)) * ease_inout(clamp(c.lt / 0.45)) * clamp((e.d - c.lt) / 0.3))
+    if bar > 0: c.img[:bar] = 0; c.img[c.H - bar:] = 0
+
+
+@effect('focus-pull', 'the room racks out of focus while you stay sharp, like a cinema lens')
+def fx_focus_pull(c, e):
+    k = ease_inout(clamp(c.lt / float(e.o.get('speed', 0.6)))) * clamp((e.d - c.lt) / 0.35)
+    face_cam(c, 1 + 0.06 * ease_inout(c.lt / e.d), 0.42)
+    if k <= 0.01: return
+    r = c.W * 0.018 * k
+    bg = cv2.GaussianBlur(c.img, (0, 0), r) * (1 - 0.18 * k)
+    m = cv2.GaussianBlur(c.m, (0, 0), 3)[..., None]
+    c.img = c.img * m + bg * (1 - m)
+
+
+@effect('lower-third', 'a clean broadcast name strap wipes in beside you')
+def fx_lower_third(c, e):
+    name = e.o.get('text') or PROFILE['name']; sub = e.o.get('sub', PROFILE['handle'])
+    acc = rgb(e.o.get('color'), (255, 90, 60))
+    t1 = cached(e, 'n', lambda: text_img(name, int(c.W * 0.088), 'uib', fill=(255, 255, 255), shadow=6))
+    t2 = cached(e, 's', lambda: text_img(sub, int(c.W * 0.048), 'ui', fill=(235, 235, 235), shadow=5))
+    out = clamp((e.d - c.lt) / 0.35)
+    x0 = int(c.W * 0.08); y0 = int(c.H * float(e.o.get('y', 0.70)))
+    lw = ease_out(clamp(c.lt / 0.35)) * max(t1.width, t2.width) * 1.02
+    if out < 1: lw *= ease_inout(out)
+    if lw > 2:
+        c.img[y0:y0 + max(4, c.W // 200), x0:x0 + int(lw)] = np.float32(acc) / 255
+    for im, dy, t0 in ((t1, -t1.height - 8, 0.12), (t2, 18, 0.24)):
+        p = ease_out(clamp((c.lt - t0) / 0.4))
+        if out < 1: p = min(p, ease_inout(out))
+        if p <= 0: continue
+        L = to_np(im); h = L.shape[0]
+        yy = y0 + dy + int((1 - p) * (h if dy > 0 else -h) * -0.6)
+        L = L.copy(); L[..., 3] *= p
+        lo, hi_ = (y0 + 6, c.H) if dy > 0 else (0, y0 - 2)
+        top = max(yy, lo); bot = min(yy + h, hi_)
+        if bot > top: comp(c, L[top - yy:bot - yy], x0, top)
+
+
+@effect('impact-zoom', 'a hard punch-in with a radial zoom blur on the hit word')
+def fx_impact_zoom(c, e):
+    z = float(e.o.get('zoom', 1.3))
+    p = clamp(c.lt / 0.14)
+    face_cam(c, 1 + (z - 1) * ease_out(p), 0.42)
+    s = (1 - p) * 0.08
+    if s > 0.004:
+        acc = c.img.copy(); n = 6
+        for j in range(1, n):
+            f = 1 + s * j / n
+            M = np.float32([[f, 0, c.fx * (1 - f)], [0, f, c.fy * (1 - f)]])
+            acc += cv2.warpAffine(c.img, M, (c.W, c.H), borderMode=cv2.BORDER_REFLECT)
+        c.img = acc / n
+    fl = clamp(1 - c.lt / 0.08) * 0.35
+    if fl > 0: c.img = c.img + (1 - c.img) * fl
+
+
+@effect('light-leak', 'a warm film light leak washes across the frame')
+def fx_light_leak(c, e):
+    xx, yy = grid(c)
+    p = clamp(c.lt / e.d)
+    cx = c.W * (-0.3 + 1.6 * p); cy = c.H * (0.15 + 0.5 * p)
+    d = ((xx - cx) / (c.W * 0.55)) ** 2 + ((yy - cy) / (c.H * 0.45)) ** 2
+    g = np.exp(-d * 1.6)[..., None]
+    k = np.sin(np.pi * p) * float(e.o.get('strength', 0.75))
+    col = np.float32(rgb(e.o.get('color'), (255, 120, 40))) / 255
+    col2 = np.float32((255, 60, 110)) / 255
+    leak = g * (col * 0.75 + col2 * 0.25 * (1 - g))
+    c.img = 1 - (1 - c.img) * (1 - leak * k)
+
+
+@effect('handheld', 'subtle handheld camera drift, like a shoulder rig')
+def fx_handheld(c, e):
+    a = float(e.o.get('amount', 1.0)); t = c.t
+    dx = (np.sin(t * 1.7) * 0.6 + np.sin(t * 3.1 + 1) * 0.3 + np.sin(t * 7.3) * 0.1) * c.W * 0.012 * a
+    dy = (np.sin(t * 1.3 + 2) * 0.6 + np.sin(t * 2.9) * 0.3 + np.sin(t * 6.1 + 3) * 0.1) * c.H * 0.008 * a
+    rot = (np.sin(t * 1.1 + 0.5) * 0.6 + np.sin(t * 2.3) * 0.4) * 0.6 * a
+    k = ramp(c, e, 0.3, 0.3)
+    M = cv2.getRotationMatrix2D((c.W / 2, c.H / 2), rot * k, 1 + 0.045 * k)
+    M[0, 2] += dx * k; M[1, 2] += dy * k
+    c.img = cv2.warpAffine(c.img, M, (c.W, c.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    c.m = cv2.warpAffine(c.m, M, (c.W, c.H), flags=cv2.INTER_LINEAR)
+    c.fx, c.fy = M[0, 0] * c.fx + M[0, 1] * c.fy + M[0, 2], M[1, 0] * c.fx + M[1, 1] * c.fy + M[1, 2]
+
 
 
 if __name__ == '__main__':
